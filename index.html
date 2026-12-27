@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps locales — Herramientas para Windows sin nube obligatoria</title>
   <meta name="description" content="Descargas pequeñas y directas: aplicaciones de escritorio que funcionan en tu ordenador, sin cuenta, sin subir tus archivos y sin marca de agua.">
+  <meta name="theme-color" content="#0d528a">
+  <link rel="canonical" href="https://jesusrl33.github.io/mis-apps-web/">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apps locales — Herramientas para Windows sin nube obligatoria">
+  <meta property="og:description" content="Descarga, descomprime y úsalas en tu ordenador. Sin cuenta, sin subir tus archivos y sin marca de agua.">
+  <meta property="og:url" content="https://jesusrl33.github.io/mis-apps-web/">
+  <meta property="og:image" content="https://jesusrl33.github.io/mis-apps-web/assets/videofactory.png">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Estilos de la web (sin rastreadores ni fuentes externas). -->
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -19,6 +29,7 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#aplicaciones" data-i18n="navApps">Aplicaciones</a>
       <a href="#como-funciona" data-i18n="navHow">Cómo funciona</a>
+      <a href="#preguntas" data-i18n="navFaq">Preguntas frecuentes</a>
       <a href="privacidad.html" data-i18n="navPrivacy">Privacidad</a>
       <a href="#apoyar" data-i18n="navSupport">Apoyar</a>
     </nav>
@@ -35,9 +46,10 @@
         <h1 data-i18n="heroTitle">Apps que funcionan en tu ordenador, no en la nube ajena.</h1>
         <p class="lead" data-i18n="heroLead">Descarga, descomprime y úsalas. Sin cuenta, sin subir tus archivos a ningún servidor y sin marcas de agua.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#videofactory" data-i18n="heroDownload">Ver la primera app</a>
-          <a class="button button-ghost" href="#como-funciona" data-i18n="heroHow">Cómo funciona</a>
+          <a class="button button-primary" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="heroDownload">Descargar VIDEOFACTORY</a>
+          <a class="button button-ghost" href="#videofactory" data-i18n="heroHow">Ver la aplicación</a>
         </div>
+        <p class="hero-meta" data-i18n="heroMeta">v1.4 beta 1 · Windows 10/11 de 64 bits · ZIP portable de 224 MB · Sin instalación</p>
         <ul class="chips" aria-label="Principios">
           <li data-i18n="chipLocal">Local y privado</li>
           <li data-i18n="chipNoAccount">Sin cuenta</li>
@@ -61,6 +73,7 @@
       <article class="project-card" id="videofactory">
         <div class="project-media">
           <img src="assets/videofactory.png" alt="VIDEOFACTORY en tema claro retro">
+          <img class="shot-secondary" src="assets/guion_escenas.png" alt="Editor ligero Guion por escenas" loading="lazy">
         </div>
         <div class="project-body">
           <p class="project-tag" data-i18n="vfTag">Vídeo · Voz · Subtítulos</p>
@@ -73,10 +86,11 @@
             <li data-i18n="vfFeature4">Funciona en local; solo usa internet para generar las voces.</li>
           </ul>
           <div class="project-actions">
-            <!-- Cambia este enlace cuando publiques la Release definitiva. -->
-            <a class="button button-primary" href="https://github.com/Jesusrl33/VIDEOFACTORY/releases/tag/v1.4-beta.1" data-i18n="vfDownload">Descargar beta para Windows</a>
-            <a class="button button-ghost" href="https://github.com/Jesusrl33/VIDEOFACTORY" data-i18n="vfCode">Ver el proyecto</a>
+            <!-- La descarga vive en este repo público; el código de la app queda en su repo privado. -->
+            <a class="button button-primary" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="vfDownload">Descargar beta para Windows</a>
+            <a class="button button-ghost" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="vfCode">Ver notas de la versión</a>
           </div>
+          <p class="download-meta" data-i18n="downloadMeta">Versión 1.4 beta 1 · Windows 10/11 de 64 bits · ZIP de 233 MB · SHA256 CF9C…1897</p>
           <p class="fine-print" data-i18n="vfNote">ZIP portable con todo incluido. Descomprímelo en Escritorio o Documentos y abre VIDEOFACTORY.exe. SmartScreen puede avisar: «Más información» → «Ejecutar de todas formas».</p>
         </div>
       </article>
@@ -114,6 +128,31 @@
       </ol>
     </section>
 
+    <section class="section" id="preguntas">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="faqEyebrow">Antes de descargar</p>
+        <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary data-i18n="faqQ1">¿Necesito instalar algo más?</summary>
+          <p data-i18n="faqA1">No. El ZIP portable incluye el programa y FFmpeg. Solo necesitas Windows 10/11 de 64 bits y espacio libre junto a la carpeta descomprimida.</p>
+        </details>
+        <details>
+          <summary data-i18n="faqQ2">¿Se suben mis textos o imágenes a algún servidor?</summary>
+          <p data-i18n="faqA2">No por esta web ni para renderizar: la aplicación trabaja en tu ordenador. Solo usa internet cuando generas la voz en línea o, si lo activas, al subir a YouTube.</p>
+        </details>
+        <details>
+          <summary data-i18n="faqQ3">¿Por qué Windows muestra SmartScreen?</summary>
+          <p data-i18n="faqA3">El ejecutable no está firmado comercialmente. Si confías en la descarga, pulsa «Más información» y después «Ejecutar de todas formas». El SHA256 del ZIP está junto al botón de descarga.</p>
+        </details>
+        <details>
+          <summary data-i18n="faqQ4">¿Dónde se guardan los vídeos?</summary>
+          <p data-i18n="faqA4">En la carpeta `output` que la app crea junto a VIDEOFACTORY.exe, cada vídeo en su propia subcarpeta con subtítulos y metadatos.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="section" id="apoyar">
       <div class="section-head">
         <p class="eyebrow" data-i18n="supportEyebrow">Sin anuncios, de momento</p>
@@ -121,16 +160,16 @@
         <p data-i18n="supportIntro">La descarga seguirá siendo gratuita. Si en el futuro añades un botón de apoyo, que sea voluntario y sin funciones bloqueadas.</p>
       </div>
       <div class="support-grid">
-        <a class="support-card" href="#apoyar" aria-disabled="true">
+        <div class="support-card">
           <h3>Ko-fi</h3>
           <p data-i18n="supportCoffee">Un café simbólico para seguir puliendo las apps.</p>
           <span data-i18n="supportSoon">Próximamente</span>
-        </a>
-        <a class="support-card" href="#apoyar" aria-disabled="true">
+        </div>
+        <div class="support-card">
           <h3 data-i18n="supportPriceTitle">Precio simbólico</h3>
           <p data-i18n="supportPrice">Si una herramienta te ahorra horas, un precio pequeño puede tener sentido en el futuro.</p>
           <span data-i18n="supportSoon2">Próximamente</span>
-        </a>
+        </div>
       </div>
     </section>
   </main>
@@ -138,8 +177,9 @@
   <footer class="site-footer">
     <p data-i18n="footerText">Apps locales: pequeñas, directas y sin humo.</p>
     <nav aria-label="Enlaces del pie">
+      <a href="https://jesusrl33.github.io/Portfolio/" data-i18n="footerProfile">Perfil profesional</a>
       <a href="privacidad.html" data-i18n="navPrivacy2">Privacidad</a>
-      <a href="https://github.com/Jesusrl33/VIDEOFACTORY" data-i18n="footerCode">Código de VIDEOFACTORY</a>
+      <a href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="footerCode">Descarga actual</a>
     </nav>
   </footer>
 

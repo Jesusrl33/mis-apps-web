@@ -5,6 +5,7 @@ const TEXTOS = {
     skip: "Saltar al contenido", navApps: "Aplicaciones", navHow: "Cómo funciona",
     navFaq: "Preguntas frecuentes",
     navPrivacy: "Privacidad", navSupport: "Apoyar",
+    themeDark: "Oscuro", themeLight: "Claro",
     heroEyebrow: "Herramientas pequeñas para Windows",
     heroTitle: "Apps que funcionan en tu ordenador, no en la nube ajena.",
     heroLead: "Descarga, descomprime y úsalas. Sin cuenta, sin subir tus archivos a ningún servidor y sin marcas de agua.",
@@ -53,6 +54,7 @@ const TEXTOS = {
     skip: "Skip to content", navApps: "Applications", navHow: "How it works",
     navFaq: "FAQ",
     navPrivacy: "Privacy", navSupport: "Support",
+    themeDark: "Dark", themeLight: "Light",
     heroEyebrow: "Small tools for Windows",
     heroTitle: "Apps that run on your computer, not on someone else's cloud.",
     heroLead: "Download, unzip and use them. No account, no uploading your files to a server, no watermarks.",
@@ -99,26 +101,139 @@ const TEXTOS = {
   },
 };
 
+// Estado visible de la página: idioma y tema (sin cookies).
+let idiomaActual = "es";
+let temaActual = "light";
+
+/** Lee un texto bilingüe de projects.js según el idioma actual. */
+function textoLocal(valor) {
+  if (!valor) return "";
+  if (typeof valor === "string") return valor;
+  return valor[idiomaActual] || valor.es || "";
+}
+
+/** Escapa texto antes de insertarlo en la página. */
+function escaparHtml(texto) {
+  const mapa = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(texto ?? "").replace(/[&<>"']/g, (c) => mapa[c]);
+}
+
+/** Dibuja las tarjetas de proyectos desde projects.js (editar un solo archivo). */
+function renderProjects() {
+  const contenedor = document.getElementById("project-list");
+  if (!contenedor || !Array.isArray(window.APP_PROJECTS)) return;
+  contenedor.innerHTML = window.APP_PROJECTS.map((proyecto) => {
+    if (proyecto.status === "soon") {
+      return `<article class="project-card project-card-soon reveal" aria-disabled="true">
+        <div class="project-body">
+          <p class="project-tag">${escaparHtml(textoLocal(proyecto.tag))}</p>
+          <h3>${escaparHtml(textoLocal(proyecto.name))}</h3>
+          <p>${escaparHtml(textoLocal(proyecto.description))}</p>
+        </div>
+      </article>`;
+    }
+    const caracteristicas = (proyecto.features || [])
+      .map((item) => `<li>${escaparHtml(textoLocal(item))}</li>`)
+      .join("");
+    const secundaria = proyecto.secondaryImage
+      ? `<img class="shot-secondary" src="${escaparHtml(proyecto.secondaryImage)}" alt="${escaparHtml(textoLocal(proyecto.secondaryAlt))}" loading="lazy">`
+      : "";
+    return `<article class="project-card reveal" id="${escaparHtml(proyecto.id || "")}">
+      <div class="project-media">
+        <img src="${escaparHtml(proyecto.image)}" alt="${escaparHtml(textoLocal(proyecto.imageAlt))}">
+        ${secundaria}
+      </div>
+      <div class="project-body">
+        <p class="project-tag">${escaparHtml(textoLocal(proyecto.tag))}</p>
+        <h3>${escaparHtml(textoLocal(proyecto.name))}</h3>
+        <p>${escaparHtml(textoLocal(proyecto.description))}</p>
+        <ul class="feature-list">${caracteristicas}</ul>
+        <div class="project-actions">
+          <a class="button button-primary" href="${escaparHtml(proyecto.downloadUrl)}">${escaparHtml(textoLocal(proyecto.downloadLabel))}</a>
+          <a class="button button-ghost" href="${escaparHtml(proyecto.notesUrl)}">${escaparHtml(textoLocal(proyecto.notesLabel))}</a>
+        </div>
+        <p class="download-meta">${escaparHtml(textoLocal(proyecto.meta))}</p>
+        <p class="fine-print">${escaparHtml(textoLocal(proyecto.note))}</p>
+      </div>
+    </article>`;
+  }).join("");
+  activarReveals();
+}
+
+/** Aplica el tema claro u oscuro (retro, como la app) y recuerda la elección. */
+function aplicarTema(tema, guardar = true) {
+  temaActual = tema === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = temaActual;
+  const boton = document.getElementById("themeToggle");
+  if (boton) {
+    const diccionario = TEXTOS[idiomaActual] || TEXTOS.es;
+    boton.setAttribute("aria-pressed", String(temaActual === "dark"));
+    boton.textContent = temaActual === "dark" ? diccionario.themeLight : diccionario.themeDark;
+  }
+  if (guardar) {
+    try { localStorage.setItem("apps-tema", temaActual); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+  }
+}
+
+/** Animación suave al entrar en pantalla (se desactiva con prefers-reduced-motion). */
+function activarReveals() {
+  document.querySelectorAll(".project-card,.steps li,.faq-list details,.support-card")
+    .forEach((el) => el.classList.add("reveal"));
+  const elementos = document.querySelectorAll(".reveal:not(.is-visible)");
+  if (!("IntersectionObserver" in window)) {
+    elementos.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("is-visible");
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  elementos.forEach((el) => {
+    if (!el.dataset.revealObs) { el.dataset.revealObs = "1"; observador.observe(el); }
+  });
+}
+
 function aplicarIdioma(lang) {
   const diccionario = TEXTOS[lang] || TEXTOS.es;
-  document.documentElement.lang = lang;
+  idiomaActual = TEXTOS[lang] ? lang : "es";
+  document.documentElement.lang = idiomaActual;
+  renderProjects();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const clave = el.getAttribute("data-i18n");
     if (diccionario[clave]) el.textContent = diccionario[clave];
   });
   document.querySelectorAll("[data-lang]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+    btn.classList.toggle("is-active", btn.getAttribute("data-lang") === idiomaActual);
   });
-  try { localStorage.setItem("apps-idioma", lang); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+  aplicarTema(temaActual, false);
+  try { localStorage.setItem("apps-idioma", idiomaActual); } catch (e) { /* sin almacenamiento: no pasa nada */ }
 }
 
 document.querySelectorAll("[data-lang]").forEach((btn) => {
   btn.addEventListener("click", () => aplicarIdioma(btn.getAttribute("data-lang")));
 });
 
-// Arranca en el último idioma elegido (o en español por defecto).
+const botonTema = document.getElementById("themeToggle");
+if (botonTema) {
+  botonTema.addEventListener("click", () => aplicarTema(temaActual === "dark" ? "light" : "dark"));
+}
+
+// Arranca en el último idioma y tema elegidos (o en el del sistema).
 (function iniciar() {
-  let guardado = "es";
-  try { guardado = localStorage.getItem("apps-idioma") || "es"; } catch (e) { /* se mantiene ES */ }
-  aplicarIdioma(guardado === "en" ? "en" : "es");
+  let idiomaGuardado = "es";
+  let temaGuardado = null;
+  try {
+    idiomaGuardado = localStorage.getItem("apps-idioma") || "es";
+    temaGuardado = localStorage.getItem("apps-tema");
+  } catch (e) { /* se usan los valores por defecto */ }
+  if (!temaGuardado && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    temaGuardado = "dark";
+  }
+  temaActual = temaGuardado === "dark" ? "dark" : "light";
+  aplicarIdioma(idiomaGuardado === "en" ? "en" : "es");
+  activarReveals();
 })();

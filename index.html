@@ -33,6 +33,7 @@
       <a href="privacidad.html" data-i18n="navPrivacy">Privacidad</a>
       <a href="#apoyar" data-i18n="navSupport">Apoyar</a>
     </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Oscuro</button>
     <div class="lang-switch" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" class="is-active">ES</button>
       <button type="button" data-lang="en">EN</button>
@@ -70,38 +71,19 @@
         <p data-i18n="appsIntro">Cada descarga es independiente: no necesitas registrarte ni instalar nada más.</p>
       </div>
 
-      <article class="project-card" id="videofactory">
-        <div class="project-media">
-          <img src="assets/videofactory.png" alt="VIDEOFACTORY en tema claro retro">
-          <img class="shot-secondary" src="assets/guion_escenas.png" alt="Editor ligero Guion por escenas" loading="lazy">
-        </div>
-        <div class="project-body">
-          <p class="project-tag" data-i18n="vfTag">Vídeo · Voz · Subtítulos</p>
-          <h3>VIDEOFACTORY</h3>
-          <p data-i18n="vfDesc">Escribe un texto, añade imágenes o GIF y obtén un vídeo 16:9 o 9:16 con voz en español, subtítulos quemados, música opcional y metadatos listos para YouTube.</p>
-          <ul class="feature-list">
-            <li data-i18n="vfFeature1">Editor ligero por escenas: imagen, movimiento y duración antes de generar.</li>
-            <li data-i18n="vfFeature2">Plantillas rápidas y control de movimiento de imágenes.</li>
-            <li data-i18n="vfFeature3">Cancelación con progreso real y borrador automático.</li>
-            <li data-i18n="vfFeature4">Funciona en local; solo usa internet para generar las voces.</li>
-          </ul>
-          <div class="project-actions">
-            <!-- La descarga vive en este repo público; el código de la app queda en su repo privado. -->
-            <a class="button button-primary" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="vfDownload">Descargar beta para Windows</a>
-            <a class="button button-ghost" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1" data-i18n="vfCode">Ver notas de la versión</a>
-          </div>
-          <p class="download-meta" data-i18n="downloadMeta">Versión 1.4 beta 1 · Windows 10/11 de 64 bits · ZIP de 233 MB · SHA256 CF9C…1897</p>
-          <p class="fine-print" data-i18n="vfNote">ZIP portable con todo incluido. Descomprímelo en Escritorio o Documentos y abre VIDEOFACTORY.exe. SmartScreen puede avisar: «Más información» → «Ejecutar de todas formas».</p>
-        </div>
-      </article>
+      <!-- Las tarjetas se generan desde projects.js; este fallback es para navegadores sin JS. -->
+      <div id="project-list" class="project-list">
+        <noscript>
+          <article class="project-card">
+            <div class="project-body">
+              <h3>VIDEOFACTORY</h3>
+              <p>Vídeos con voz en español a partir de texto e imágenes, en tu propio ordenador.</p>
+              <p><a class="button button-primary" href="https://github.com/Jesusrl33/mis-apps-web/releases/tag/v1.4-beta.1">Descargar beta para Windows</a></p>
+            </div>
+          </article>
+        </noscript>
+      </div>
 
-      <article class="project-card project-card-soon" aria-disabled="true">
-        <div class="project-body">
-          <p class="project-tag" data-i18n="soonTag">En preparación</p>
-          <h3 data-i18n="soonTitle">Más herramientas pequeñas</h3>
-          <p data-i18n="soonDesc">La idea es publicar utilidades concretas, rápidas y locales, una a una, solo cuando estén listas para probarse sin romper nada.</p>
-        </div>
-      </article>
     </section>
 
     <section class="section section-alt" id="como-funciona">
@@ -183,6 +165,7 @@
     </nav>
   </footer>
 
+  <script src="projects.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
